@@ -4,17 +4,19 @@
 
 ## Play a game
 
+The repositories follow the `pacman-<engine>` naming convention. The three web editions share Nova Dash gameplay. The [Godot project](https://github.com/psygames-lab/pacman-godot) has its own rules and recordings.
+
 | Game repository | Presentation | Local address |
 |---|---|---|
-| [Ion Circuit](https://github.com/psygames-lab/nova-canvas) | Canvas 2D · vector trails | [localhost 8001](http://127.0.0.1:8001/) |
-| [Ember Vault](https://github.com/psygames-lab/nova-phaser) | Phaser · pixel sprites | [localhost 8002](http://127.0.0.1:8002/) |
-| [Prism Heights](https://github.com/psygames-lab/nova-three) | Three.js · 3D maze, WebGL 2 | [localhost 8003](http://127.0.0.1:8003/) |
+| [pacman-canvas · Ion Circuit](https://github.com/psygames-lab/pacman-canvas) | Canvas 2D · vector trails | [localhost 8001](http://127.0.0.1:8001/) |
+| [pacman-phaser · Ember Vault](https://github.com/psygames-lab/pacman-phaser) | Phaser · pixel sprites | [localhost 8002](http://127.0.0.1:8002/) |
+| [pacman-three · Prism Heights](https://github.com/psygames-lab/pacman-three) | Three.js · 3D maze, WebGL 2 | [localhost 8003](http://127.0.0.1:8003/) |
 
 Use Node.js 24. Clone the game you want and start its server. For example, to play Ion Circuit run
 
 ```sh
-git clone https://github.com/psygames-lab/nova-canvas.git
-cd nova-canvas
+git clone https://github.com/psygames-lab/pacman-canvas.git
+cd pacman-canvas
 npm ci
 npm run dev
 ```
