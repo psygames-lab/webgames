@@ -19,12 +19,15 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
   const rec=recording<State>('nova_dash',initial,step,rules,reason=>{
     menu('Capture interrupted · '+reason+'. Review the session in Study Tools.')
   },2)
+  rec.study.config.onWarning=(message:string)=>{el('indicator').textContent='⚠ '+message}
+  rec.study.config.onReplay=(session:Parameters<typeof sessionReplay>[0])=>review(sessionReplay(session))
+  rec.study.config.onRemove=updateReplay
   rec.study.config.metadata.edition=world
   rec.study.config.metadata.replay.seed=state.rng
   const totals=[1,2,3].map(level=>initial(level).left)
   const history=rec.mount(el('panel'),label=>{
     dialog.close()
-    el('configured').textContent=label
+    el('configured').textContent=label?[rec.study.settings?.participant_label,label].filter(Boolean).join(' · '):''
     el('message').textContent=label?'Capture starts when you play.':''
   })
 
@@ -56,9 +59,12 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
   btn('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
   btn('help').onclick=()=>help.showModal()
   btn('gotit').onclick=()=>help.close()
+  function updateReplay(){
+    btn('replay').disabled=!rec.study.history.some(s=>s.rows.some((row:{event_tag:string})=>row.event_tag==='frame_sample'))
+  }
   btn('study').onclick=()=>{
     history()
-    btn('replay').disabled=!rec.study.history.some(s=>s.rows.some((row:{event_tag:string})=>row.event_tag==='frame_sample'))
+    updateReplay()
     el('detail').textContent=''
     dialog.showModal()
   }
@@ -125,7 +131,7 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
     tone(523)
     try {await rec.start()} catch(e){menu((e as Error).message);return}
     stage='live'
-    el('indicator').textContent=rec.study.label?'● '+rec.study.label:''
+    el('indicator').textContent=rec.study.session?.warning|| (rec.study.label?'● '+rec.study.label:'')
     controls()
     hud()
     updateBanner()
@@ -147,8 +153,11 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
     try{
       const run=await rec.stop(reason)
       const result=state.phase==='lost'?'Game over':state.phase==='won'?'All clear!':'Run ended'
-      menu(run?'Run recorded · Export or replay in Study Tools before leaving.':'',result)
-    }catch(e){menu('Interrupted · '+(e as Error).message)}
+      if(stage!=='ending')return
+      const message=!run?'':!run.manifest?.recording.complete?'Incomplete log · Check Study Tools.':
+        run.storageError?'Local save failed · Export in Study Tools before leaving.':'Run saved · Export or replay in Study Tools.'
+      menu(message,result)
+    }catch(e){if(stage==='ending')menu('Interrupted · '+(e as Error).message)}
   }
   function pause(){
     if(stage!=='live')return

@@ -10,7 +10,7 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "psyweb": "https://codeload.github.com/psygames-lab/psyweb/tar.gz/ffc0998fb3ab469f36efa4f67ed66ada66f40458",
+    "psyweb": "https://codeload.github.com/psygames-lab/psyweb/tar.gz/ca683176c878cde6221dac112ee81e696d931d5d",
     "@fontsource/bungee": "^5.2.0",
     "@fontsource/space-grotesk": "^5.2.0",
     "@fontsource/space-mono": "^5.2.0"
