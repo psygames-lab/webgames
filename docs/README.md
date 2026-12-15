@@ -1,6 +1,6 @@
 # Web game integration
 
-Use one stable game ID per ruleset. Keep the rendering engine in session metadata when multiple editions share the same rules. Game-specific event selectors belong in `telemetry/`. Use `analysis/hed/` for any offline mapping. Nova Dash keeps the shared [marker rules](../shared/nova/telemetry/markers.json) beside its simulation.
+Use one stable game ID per ruleset. Each Nova Dash renderer lives in its own repository. All three use `nova_dash/2` with `metadata.engine` and `metadata.edition` identifying the presentation. Pin the same Web Games commit in each repository. Change the build version when simulation or input semantics change. Game-specific event selectors belong in `telemetry/`. Use `analysis/hed/` for any offline mapping. Nova Dash keeps the shared [marker rules](../shared/nova/telemetry/markers.json) beside its simulation.
 
 The game owns the menu, visual style, controls, start and stop boundaries. [PsyWeb](https://github.com/psygames-lab/psyweb) owns the Study Tools panel, catalog checks, browser session, device protocol, history and replay clock. A game can supply its own controls through the same controller. Follow the [PsySpec checklist](https://github.com/psygames-lab/psyspec/blob/main/STUDY_TOOLS.md#new-game-checklist).
 

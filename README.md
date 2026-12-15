@@ -1,29 +1,44 @@
 # Web Games
 
-**Game First, Research Ready.** Play Nova Dash as a free arcade game, or use the same three levels to compare event recording across Canvas 2D, Phaser and Three.js.
+**Game First, Research Ready.** Each Nova Dash game has its own repository, renderer and build. This repository holds the common gameplay, the [PsyWeb](https://github.com/psygames-lab/psyweb) integration, a local index and three reusable starters.
 
-## Run locally
+## Play a game
 
-Use Node.js 24 and a sibling checkout of [PsyWeb](https://github.com/psygames-lab/psyweb). The dependency `file:../psyweb` uses the local SDK source. From `webgames/` run `npm ci`, then `npm run dev` and open [Nova Dash](http://127.0.0.1:8000/). Use Chrome with WebGL 2 for the 3D version. The fonts and graphics load locally.
-
-| Edition | Game | Reusable starter |
+| Game repository | Presentation | Local address |
 |---|---|---|
-| [Ion Circuit](games/nova-canvas/README.md) | [Canvas 2D · vector trails](http://127.0.0.1:8000/games/nova-canvas/) | [Canvas 2D](http://127.0.0.1:8000/templates/canvas-2d/) |
-| [Ember Vault](games/nova-phaser/README.md) | [Phaser · pixel sprites](http://127.0.0.1:8000/games/nova-phaser/) | [Phaser](http://127.0.0.1:8000/templates/phaser/) |
-| [Prism Heights](games/nova-three/README.md) | [Three.js · 3D maze](http://127.0.0.1:8000/games/nova-three/) | [Three.js](http://127.0.0.1:8000/templates/three/) |
+| [Ion Circuit](https://github.com/psygames-lab/nova-canvas) | Canvas 2D · vector trails | [localhost 8001](http://127.0.0.1:8001/) |
+| [Ember Vault](https://github.com/psygames-lab/nova-phaser) | Phaser · pixel sprites | [localhost 8002](http://127.0.0.1:8002/) |
+| [Prism Heights](https://github.com/psygames-lab/nova-three) | Three.js · 3D maze, WebGL 2 | [localhost 8003](http://127.0.0.1:8003/) |
 
-Switch editions from the main menu. Use arrows, WASD or a swipe to launch and turn. Collect all the gold sparks in each sector. Nova stars let you disable drones for 6.5 seconds. Space pauses, F2 ends the run. Best score and sound preferences are local to this browser.
+Use Node.js 24. Clone the game you want and start its server. For example, to play Ion Circuit run
+
+```sh
+git clone https://github.com/psygames-lab/nova-canvas.git
+cd nova-canvas
+npm ci
+npm run dev
+```
+
+Open the matching address above. Each game installs its pinned dependencies, including PsyWeb. Use `npm run build` to create an independent static site in `dist/`.
+
+Hold an arrow key or WASD to move. Release to stop. On a touch screen, drag and hold or use the direction pad. Collect the gold sparks and use nova stars to disable drones. Space pauses and F2 ends the run.
+
+## Shared rules
+
+The [simulation](shared/nova/model.ts) runs at 60 Hz. The pilot starts at eight tiles per second and can reverse mid-tile. Turns have a 150 ms input buffer and a correction window of 0.42 tiles on either side of a junction. Drones alternate patrol and pursuit. They aim at the pilot, intercept ahead, flank relative to the lead drone or retreat at close range. Nova stars interrupt the patrol clock for six seconds in the first sector.
+
+The [game shell](shared/nova/arcade.ts) owns input, menus, Study Tools, scoring displays and replay. Renderers only draw state. All three games pin the same Web Games commit and use `nova_dash/2`. Session metadata records the engine and edition. Version 1 recordings support state playback only. Update all three dependency pins and lockfiles together when changing the shared rules.
 
 ## Record and review
 
 1. Capture starts off. After consent, open **Study Tools**, enter a pseudonymous Sub ID and choose Done. Play starts a behavior log with no Bridge. For optional equipment, open PsyBridge Desktop and approve the exact site on first use. For video use a separate browser window.
 2. For the Mock check, select Mock and enable pause splitting. The device check runs automatically. Use Advanced only for a manually started service with a temporary key. The access key authorizes the browser. Marker codes identify events. Device runs include a flash and tone at the boundaries.
-3. Choose Play and go left until the score reaches 120. Pause, resume and press F2 promptly. With the default mapping the Mock receipts are `241 → 10 → 20 → 11 → 12 → 242`. These cover start sync, round, star, pause, resume and end sync. Each spark stays in the log. Marker overrides are scoped to the run and exported with the effective catalog.
+3. Choose Play and hold Left until the score reaches 120, then release. Pause, resume and press F2 promptly. With the default mapping the Mock receipts are `241 → 10 → 20 → 11 → 12 → 242`. These cover start sync, round, star, pause, resume and end sync. Each spark stays in the log. Marker overrides are scoped to the run and exported with the effective catalog.
 4. Open **Study Tools → Sessions**. Save each file for a run together before reloading the page. **Replay last run** displays recorded states and input devices. Use the timeline, frame buttons and speed selector. **Simulate inputs** verifies every recorded step in isolation. **Open recording** accepts the session manifest and raw events together. Replays never issue device commands.
 5. To check recovery, disconnect the service during play. The game returns to the menu, retains incomplete data for export and allows a fresh behavior-only run. Browser sessions live in memory. Real device latency needs separate measurement.
 
-## Create and build
+## Develop the shared code
 
-Use one of the [three starters](templates/README.md). Each game lives at `games/<id>/`. TypeScript and Vite build every entry with `npm run build`. Serve `dist/` over HTTP using `npm run preview` after stopping the dev server. A plain static server works too. `npm test` checks reachability, life loss, pause boundaries and deterministic replay.
+In this repository, run `npm ci`, `npm test` and `npm run build` with Node.js 24. Use `npm run dev` to open the [index and templates](http://127.0.0.1:8000/). Start each game separately using its own repository. Use the [starters](templates/README.md) for local prototypes. For a new game, give the renderer its own repository and keep changes to shared mechanics here.
 
 [Integration notes](docs/README.md) · [Shared simulation](shared/nova/model.ts) · [PsyWeb adapter](shared/recording.ts) · [Third-party notices](public/THIRD_PARTY_NOTICES.txt)

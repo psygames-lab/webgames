@@ -7,8 +7,8 @@ type Catalog = {id:string, code:number, match:Record<string,string>}
 
 // The engine has no role in simulation or replay. Each game supplies its own state and update.
 export function recording<S extends object>(game:string, initial:()=>S, step:Simulation<S>,
-  rules:Catalog[], interrupt:(reason:string)=>void) {
-  const build = game+'/1'
+  rules:Catalog[], interrupt:(reason:string)=>void, revision=1) {
+  const build = game+'/'+revision
   const study = new StudyTools({
     game_name:game, build_version:build, onInterrupt:interrupt,
     marker_config: {game_name:game,catalog_id:game+'.default',catalog_version:'1.0.0',

@@ -1,7 +1,4 @@
 const icons = {
-  canvas:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1"/><path d="m4 17 5-5 3 3 4-6 5 7"/>',
-  phaser:'<path d="M5 3h2v3h10V3h2v3h-2v2h3v3h2v7h-3v-4h-2v5H7v-5H5v4H2v-7h2V8h3V6H5z" fill="currentColor" stroke="none"/><path d="M7 11h2m6 0h2" stroke="#121634"/>',
-  three:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>',
   sound:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8q4 4 0 8m3-11q7 7 0 14"/>',
   mute:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m0-6-6 6"/>',
   full:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
@@ -19,10 +16,7 @@ const icons = {
 export const icon=(key:keyof typeof icons)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">'+icons[key]+'</svg>'
 export const el=(id:string)=>document.getElementById(id)!
 export const btn=(id:string)=>el(id) as HTMLButtonElement
-export const engines=['canvas','phaser','three'] as const
-export const worlds={canvas:'Ion Circuit',phaser:'Ember Vault',three:'Prism Heights'}
-export const names={canvas:'Canvas 2D',phaser:'Phaser',three:'Three.js'}
-export function screen(){
+export function screen(world:string){
   document.body.innerHTML=`
   <div class="space" aria-hidden="true"><div class="nebula"></div><div class="planet"><i></i></div><div class="moon"></div>
     <div class="streak"></div><div class="streak small"></div><canvas id="sky"></canvas></div>
@@ -32,7 +26,7 @@ export function screen(){
       <path d="M8 22C-21 51 70 11 38 13M8 21C-13 45 66 10 38 13" fill="none" stroke="#080c1e" stroke-width="6"/>
       <path d="M9 19C-22 50 71 8 37 12" stroke="#c8bdff" stroke-width="3.3" stroke-linecap="round" fill="none"/>
       <path d="m39 0 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z" fill="#ffdb6f"/></svg>PsyGames <b>Lab</b></div>
-    <nav aria-label="Game engine">${engines.map(k=>'<button id="'+k+'">'+icon(k)+names[k]+'</button>').join('')}</nav>
+    <span class="world-name">${world}</span>
     <div class="utilities"><button class="square" id="audio" aria-label="Toggle sound"></button>
     <button class="square" id="fullscreen" aria-label="Toggle fullscreen">${icon('full')}</button></div>
   </header>
@@ -48,12 +42,6 @@ export function screen(){
         <button id="study" class="secondary">${icon('sliders')} Study Tools <i id="configured"></i></button>
         <button id="help">${icon('help')} How to play</button>
       </section>
-      <section id="live" hidden>
-        <div id="progress"></div><progress></progress>
-        <span id="indicator"></span>
-        <button id="pause" class="primary"></button>
-        <button id="stop" class="secondary">${icon('stop')} End run</button>
-      </section>
       <section id="review" hidden>
         <h2>Replay</h2><div id="transport"></div>
         <button class="secondary" id="leave">Back to menu</button>
@@ -68,12 +56,20 @@ export function screen(){
           <div>Lives <span id="lives"></span></div>
         </div>
         <div id="screen"><div id="board"></div><div id="banner" hidden></div></div>
-        <div class="status"><span id="world"></span><button id="angle" hidden>${icon('turn')} View</button>
+      <section id="live" hidden>
+        <div id="progress"></div><progress></progress>
+        <span id="indicator"></span>
+        <button id="angle" hidden>${icon('turn')} View</button>
+        <button id="pause" class="primary"></button>
+        <button id="stop" class="secondary">${icon('stop')} End run</button>
+      </section>
+        <div class="status"><span id="world"></span>
           <span class="remaining"><i></i><b id="left"></b> left</span>
         </div>
       </div>
-      <div class="shortcuts"><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span><span><kbd>Space</kbd> Pause</span><span><kbd>F2</kbd> End run</span></div>
-      <div class="touch">Swipe on the board to move</div>
+      <div class="shortcuts"><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Hold to move</span><span><kbd>Space</kbd> Pause</span><span><kbd>F2</kbd> End run</span></div>
+      <div class="touch">Drag and hold to move · Lift to stop</div>
+      <div id="pad" aria-label="Direction pad">${['up','left','down','right'].map((dir,i)=>'<button data-dir="'+dir+'" aria-label="Move '+dir+'">'+['↑','←','↓','→'][i]+'</button>').join('')}</div>
     </article>
   </main>
   <dialog id="settings"><h2>Study Tools</h2>
@@ -83,9 +79,9 @@ export function screen(){
     <output id="detail"></output>
   </dialog>
   <dialog id="instructions"><h2>How to play</h2>
-    <p>Clear all three sectors before you lose three lives. The mint pilot is yours. Steer with the arrow keys, WASD or swipes. Queue turns before a junction.</p>
+    <p>Clear all three sectors before you lose three lives. The mint pilot is yours. Hold an arrow key or WASD to move. Release to stop. Press the next direction just before a turn. On touchscreens, drag and hold to steer, then lift to stop.</p>
     <p><strong>Stardust · 10</strong> Collect every gold spark to open the next sector.</p>
-    <p><strong>Nova star · 50</strong> Drones turn gray for 6.5 seconds. Disable them in a chain for 100, 200, 300 and 400 points.</p>
+    <p><strong>Nova star · 50</strong> Drones turn gray for 6 seconds in the first sector. Chain captures for 200, 400, 800 and 1,600 points.</p>
     <p><strong>Space</strong> pauses the game. <strong>F2</strong> ends this run. Capture is optional in Study Tools.</p>
     <button id="gotit" class="primary">Got it</button>
   </dialog>`

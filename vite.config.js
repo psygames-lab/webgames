@@ -11,6 +11,5 @@ for (const group of ['games','templates']) {
 }
 export default defineConfig({
   base: './',
-  server: {fs: {allow: ['.', '../psyweb/src']}},
   build: {rollupOptions: {input: entries.map(file => resolve(file))}}
 })
