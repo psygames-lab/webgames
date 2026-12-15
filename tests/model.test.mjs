@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Replay,StudyTools} from 'psyweb'
-import {initial,step,boards,W,H,hz,target} from '../shared/nova/model.ts'
+import {initial,step,boards,W,H,hz,target} from '../shared/pacman/model.ts'
 
 test('every collectible can be reached from the launch pad',()=>{
   for (const [i,board] of boards.entries()) {
@@ -20,8 +20,8 @@ test('every collectible can be reached from the launch pad',()=>{
 
 test('a queued turn at the star preserves the pause boundary in input replay',async()=>{
   const s=initial()
-  const study=new StudyTools({game_name:'nova_dash',build_version:'nova_dash/2',metadata:{
-    replay:{version:'draft-1',seed:s.rng,state_schema:'nova_dash/2',input_map:'nova_dash/2',
+  const study=new StudyTools({game_name:'pacman-canvas',build_version:'pacman-canvas/2',metadata:{
+    replay:{version:'draft-1',seed:s.rng,state_schema:'pacman-canvas/2',input_map:'pacman-canvas/2',
       initial_state:initial(),step_usec:1e6/60}}})
   await study.apply({participant_label:'test',study_blocks:true})
   const run=await study.play()

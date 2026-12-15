@@ -10,7 +10,7 @@ export function recording<S extends object>(game:string, initial:()=>S, step:Sim
   rules:Catalog[], interrupt:(reason:string)=>void, revision=1) {
   const build = game+'/'+revision
   const study = new StudyTools({
-    game_name:game, build_version:build, onInterrupt:interrupt,
+    game_name:game, study_id:game, build_version:build, onInterrupt:interrupt,
     marker_config: {game_name:game,catalog_id:game+'.default',catalog_version:'1.0.0',
       rules:[...StudyTools.commonRules(),...rules]},
     metadata:{replay:{version:'draft-1',seed:0,initial_state:initial(),step_usec:1e6/hz,
@@ -51,7 +51,8 @@ export function recording<S extends object>(game:string, initial:()=>S, step:Sim
         let isolated:S
         try {
           replay.simulate((profile: {initial_state:S,state_schema:string,input_map:string},version:string)=>{
-            if(version!==build || profile.state_schema!==build || profile.input_map!==build) return null
+            const sourceBuild = replay.manifest.game_name+'/'+revision
+            if(version!==sourceBuild || profile.state_schema!==sourceBuild || profile.input_map!==sourceBuild) return null
             isolated=profile.initial_state
             return isolated
           },(actions:string[])=>isolated=step(isolated,actions))
@@ -69,11 +70,11 @@ export function sessionReplay(session: {manifest:object,rows:object[]}) {
   return new Replay(session.manifest,session.rows)
 }
 
-export async function openReplay(files:File[],game:string){
+export async function openReplay(files:File[],games:string[]){
   const manifest=files.find(f=>f.name.endsWith('.json'))
   const log=files.find(f=>f.name.endsWith('.jsonl'))
   if(!manifest||!log) throw Error('Choose the session manifest and raw events together.')
   const data=JSON.parse(await manifest.text())
-  if (data.game_name!==game || !log.name.startsWith(data.session_id)) throw Error('Choose a matching session and event log for this game.')
+  if (!games.includes(data.game_name) || log.name!==data.session_id+'_raw_events.jsonl') throw Error('Choose a matching session and event log for this game.')
   return Replay.fromJSONL(data,await log.text())
 }

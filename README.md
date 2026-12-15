@@ -1,18 +1,18 @@
 # Web Games
 
-**Game First, Research Ready.** Each Nova Dash game has its own repository, renderer and build. This repository holds the common gameplay, the [PsyWeb](https://github.com/psygames-lab/psyweb) integration, a local index and three reusable starters.
+**Game First, Research Ready.** Each Pacman web game has its own repository, renderer and build. This repository holds the common gameplay, the [PsyWeb](https://github.com/psygames-lab/psyweb) integration, a local index and three reusable starters.
 
 ## Play a game
 
-The repositories follow the `pacman-<engine>` naming convention. The three web editions share Nova Dash gameplay. The [Godot project](https://github.com/psygames-lab/pacman-godot) has its own rules and recordings.
+The repositories follow the `pacman-<engine>` naming convention. The three web editions share a simulation. The [Godot project](https://github.com/psygames-lab/pacman-godot) has its own rules and recordings.
 
 | Game repository | Presentation | Local address |
 |---|---|---|
-| [pacman-canvas · Ion Circuit](https://github.com/psygames-lab/pacman-canvas) | Canvas 2D · vector trails | [localhost 8001](http://127.0.0.1:8001/) |
-| [pacman-phaser · Ember Vault](https://github.com/psygames-lab/pacman-phaser) | Phaser · pixel sprites | [localhost 8002](http://127.0.0.1:8002/) |
-| [pacman-three · Prism Heights](https://github.com/psygames-lab/pacman-three) | Three.js · 3D maze, WebGL 2 | [localhost 8003](http://127.0.0.1:8003/) |
+| [pacman-canvas](https://github.com/psygames-lab/pacman-canvas) | Canvas 2D · vector trails | [localhost 8001](http://127.0.0.1:8001/) |
+| [pacman-phaser](https://github.com/psygames-lab/pacman-phaser) | Phaser · pixel sprites | [localhost 8002](http://127.0.0.1:8002/) |
+| [pacman-three](https://github.com/psygames-lab/pacman-three) | Three.js · 3D maze, WebGL 2 | [localhost 8003](http://127.0.0.1:8003/) |
 
-Use Node.js 24. Clone the game you want and start its server. For example, to play Ion Circuit run
+Use Node.js 24. Clone the game you want and start its server. For example, to play Pacman · Canvas run
 
 ```sh
 git clone https://github.com/psygames-lab/pacman-canvas.git
@@ -27,9 +27,9 @@ Hold an arrow key or WASD to move. Release to stop. On a touch screen, drag and 
 
 ## Shared rules
 
-The [simulation](shared/nova/model.ts) runs at 60 Hz. The pilot starts at eight tiles per second and can reverse mid-tile. Turns have a 150 ms input buffer and a correction window of 0.42 tiles on either side of a junction. Drones alternate patrol and pursuit. They aim at the pilot, intercept ahead, flank relative to the lead drone or retreat at close range. Nova stars interrupt the patrol clock for six seconds in the first sector.
+The [simulation](shared/pacman/model.ts) runs at 60 Hz. The pilot starts at eight tiles per second and can reverse mid-tile. Turns have a 150 ms input buffer and a correction window of 0.42 tiles on either side of a junction. Drones alternate patrol and pursuit. They aim at the pilot, intercept ahead, flank relative to the lead drone or retreat at close range. Nova stars interrupt the patrol clock for six seconds in the first sector.
 
-The [game shell](shared/nova/arcade.ts) owns input, menus, Study Tools, scoring displays and replay. Renderers only draw state. All three games pin the same Web Games commit and use `nova_dash/2`. Session metadata records the engine and edition. Version 1 recordings support state playback only. Update all three dependency pins and lockfiles together when changing the shared rules.
+The [game shell](shared/pacman/arcade.ts) owns input, menus, Study Tools, scoring displays and replay. Renderers only draw state. All three games pin the same Web Games commit and use their repository names as game and study IDs. The raw log, manifest, ZIP and OBS movie share the same session stem, such as `web_sub-S012_pacman-canvas_20261215-143020_1c71240a93`. You can open a matching manifest and event log from any of these three editions. Update all three dependency pins and lockfiles together when changing the shared rules.
 
 ## Record and review
 
@@ -43,4 +43,4 @@ The [game shell](shared/nova/arcade.ts) owns input, menus, Study Tools, scoring 
 
 In this repository, run `npm ci`, `npm test` and `npm run build` with Node.js 24. Use `npm run dev` to open the [index and templates](http://127.0.0.1:8000/). Start each game separately using its own repository. Use the [starters](templates/README.md) for local prototypes. For a new game, give the renderer its own repository and keep changes to shared mechanics here.
 
-[Integration notes](docs/README.md) · [Shared simulation](shared/nova/model.ts) · [PsyWeb adapter](shared/recording.ts) · [Third-party notices](public/THIRD_PARTY_NOTICES.txt)
+[Integration notes](docs/README.md) · [Shared simulation](shared/pacman/model.ts) · [PsyWeb adapter](shared/recording.ts) · [Third-party notices](public/THIRD_PARTY_NOTICES.txt)

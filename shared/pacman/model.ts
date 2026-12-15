@@ -1,4 +1,4 @@
-// Nova Dash rules are shared by all renderers and by input replay.
+// Pacman web rules are shared by all renderers and by input replay.
 const layout = [
   '#####################',
   '#.........#.........#',

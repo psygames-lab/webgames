@@ -5,10 +5,14 @@ import {btn,el,screen,icon} from './screen.ts'
 import {recording,hz,openReplay,sessionReplay} from '../recording.ts'
 import rules from './telemetry/markers.json'
 
-export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>View) {
-  screen(world)
+const editions = {canvas:'Canvas',phaser:'Phaser',three:'Three.js'}
+
+export function launch(engine:Engine, create:(root:HTMLElement)=>View) {
+  const game='pacman-'+engine
+  const edition=editions[engine]
+  screen(edition)
   const view=create(el('board'))
-  const bestKey='nova-best-'+engine
+  const bestKey=game+'-best'
   let stage:'menu'|'starting'|'live'|'ending'|'replay'='menu'
   let state=initial()
   let best=Number(localStorage.getItem(bestKey))
@@ -16,13 +20,13 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
   let unmount:()=>void
   const dialog=el('settings') as HTMLDialogElement
   const help=el('instructions') as HTMLDialogElement
-  const rec=recording<State>('nova_dash',initial,step,rules,reason=>{
+  const rec=recording<State>(game,initial,step,rules,reason=>{
     menu('Capture interrupted · '+reason+'. Review the session in Study Tools.')
   },2)
   rec.study.config.onWarning=(message:string)=>{el('indicator').textContent='⚠ '+message}
   rec.study.config.onReplay=(session:Parameters<typeof sessionReplay>[0])=>review(sessionReplay(session))
   rec.study.config.onRemove=updateReplay
-  rec.study.config.metadata.edition=world
+  rec.study.config.metadata.edition=edition
   rec.study.config.metadata.replay.seed=state.rng
   const totals=[1,2,3].map(level=>initial(level).left)
   const history=rec.mount(el('panel'),label=>{
@@ -32,7 +36,7 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
   })
 
   let audio:AudioContext|undefined
-  let sound=localStorage.getItem('nova-sound')!=='off'
+  let sound=localStorage.getItem(game+'-sound')!=='off'
   function soundIcon() {
     el('audio').innerHTML=icon(sound?'sound':'mute')
     el('audio').setAttribute('aria-pressed',String(sound))
@@ -52,7 +56,7 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
   soundIcon()
   btn('audio').onclick=()=>{
     sound=!sound
-    localStorage.setItem('nova-sound',sound?'on':'off')
+    localStorage.setItem(game+'-sound',sound?'on':'off')
     soundIcon()
     tone(770)
   }
@@ -95,7 +99,7 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
     el('lives').innerHTML=icon('heart').repeat(state.lives)
     el('lives').setAttribute('aria-label',state.lives+' lives')
     el('left').textContent=String(state.left)
-    el('world').textContent='0'+state.level+' / '+world
+    el('world').textContent='0'+state.level+' / '+edition
     el('progress').textContent=state.power?'NOVA · '+(state.power/hz).toFixed(1)+'s':'0'+state.level+' · '+state.left+' left'
     document.querySelector('progress')!.value=state.power?state.power/powerTicks(state.level):1-state.left/totals[state.level-1]
   }
@@ -251,23 +255,14 @@ export function launch(engine:Engine, world:string, create:(root:HTMLElement)=>V
     controls()
     banner()
     el('message').textContent=''
-    const legacy=replay.manifest.build_version==='nova_dash/1'
-    unmount=rec.review(el('transport'),replay,s=>{
-      state=legacy?structuredClone(s):s
-      // Version 1 recorded positions in twelfths of a tile.
-      if(legacy)for(const actor of [state.pilot,...state.drones]){
-        actor.x/=12
-        actor.y/=12
-      }
-      hud()
-    })
+    unmount=rec.review(el('transport'),replay,s=>{state=s;hud()})
   }
   btn('replay').onclick=()=>review(sessionReplay(rec.study.history.find(s=>s.rows.some((row:{event_tag:string})=>row.event_tag==='frame_sample'))!))
   btn('leave').onclick=()=>{unmount();menu()}
   const files=el('files') as HTMLInputElement
   btn('browse').onclick=()=>files.click()
   files.onchange=async()=>{
-    try{review(await openReplay(Array.from(files.files!),'nova_dash'))}
+    try{review(await openReplay(Array.from(files.files!),Object.keys(editions).map(e=>'pacman-'+e)))}
     catch(e){el('detail').textContent=(e as Error).message}
     files.value=''
   }

@@ -16,7 +16,7 @@ const icons = {
 export const icon=(key:keyof typeof icons)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">'+icons[key]+'</svg>'
 export const el=(id:string)=>document.getElementById(id)!
 export const btn=(id:string)=>el(id) as HTMLButtonElement
-export function screen(world:string){
+export function screen(edition:string){
   document.body.innerHTML=`
   <div class="space" aria-hidden="true"><div class="nebula"></div><div class="planet"><i></i></div><div class="moon"></div>
     <div class="streak"></div><div class="streak small"></div><canvas id="sky"></canvas></div>
@@ -26,13 +26,13 @@ export function screen(world:string){
       <path d="M8 22C-21 51 70 11 38 13M8 21C-13 45 66 10 38 13" fill="none" stroke="#080c1e" stroke-width="6"/>
       <path d="M9 19C-22 50 71 8 37 12" stroke="#c8bdff" stroke-width="3.3" stroke-linecap="round" fill="none"/>
       <path d="m39 0 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z" fill="#ffdb6f"/></svg>PsyGames <b>Lab</b></div>
-    <span class="world-name">${world}</span>
+    <span class="world-name">Arcade</span>
     <div class="utilities"><button class="square" id="audio" aria-label="Toggle sound"></button>
     <button class="square" id="fullscreen" aria-label="Toggle fullscreen">${icon('full')}</button></div>
   </header>
   <main>
     <aside>
-      <div id="title"><h1>NOVA<br><em>DASH</em></h1>
+      <div id="title"><h1>Pacman <br><em>${edition}</em></h1>
         <span class="speed"></span><span class="twinkle">${icon('star')}</span>
         <span class="twinkle two">${icon('star')}</span>
       </div>
