@@ -1,27 +1,25 @@
 # Web Games
 
-**Game First, Research Ready.** Each Pacman web game has its own repository, renderer and build. This repository holds the common gameplay, the [PsyWeb](https://github.com/psygames-lab/psyweb) integration, a local index and three reusable starters.
+**Game First, Research Ready.** Each game lives in `games/<game_id>/`. The three Pacman editions share a simulation, menus and [PsyWeb](https://github.com/psygames-lab/psyweb) integration. Each has its own renderer and recording ID.
 
 ## Play a game
 
-The repositories follow the `pacman-<engine>` naming convention. The three web editions share a simulation. The [Godot project](https://github.com/psygames-lab/pacman-godot) has its own rules and recordings.
-
-| Game repository | Presentation | Local address |
-|---|---|---|
-| [pacman-canvas](https://github.com/psygames-lab/pacman-canvas) | Canvas 2D · vector trails | [localhost 8001](http://127.0.0.1:8001/) |
-| [pacman-phaser](https://github.com/psygames-lab/pacman-phaser) | Phaser · pixel sprites | [localhost 8002](http://127.0.0.1:8002/) |
-| [pacman-three](https://github.com/psygames-lab/pacman-three) | Three.js · 3D maze, WebGL 2 | [localhost 8003](http://127.0.0.1:8003/) |
-
-Use Node.js 24. Clone the game you want and start its server. For example, to play Pacman · Canvas run
+With Node.js 24, run these commands from the repository root.
 
 ```sh
-git clone https://github.com/psygames-lab/pacman-canvas.git
-cd pacman-canvas
 npm ci
 npm run dev
 ```
 
-Open the matching address above. Each game installs its pinned dependencies, including PsyWeb. Use `npm run build` to create an independent static site in `dist/`.
+Open the [game index](http://127.0.0.1:8000/) or select a game below.
+
+| Game | Presentation | Play locally | Previous port |
+|---|---|---|---|
+| [pacman-canvas](games/pacman-canvas/) | Canvas 2D · vector trails | [Canvas](http://127.0.0.1:8000/games/pacman-canvas/) | 8001 |
+| [pacman-phaser](games/pacman-phaser/) | Phaser · pixel sprites | [Phaser](http://127.0.0.1:8000/games/pacman-phaser/) | 8002 |
+| [pacman-three](games/pacman-three/) | Three.js · 3D maze, WebGL 2 | [Three.js](http://127.0.0.1:8000/games/pacman-three/) | 8003 |
+
+Browser storage is specific to the profile and origin. To access earlier recordings or scores, run `npm run dev -- --port 8001` for Canvas or substitute the corresponding port above. Open the index on that port using the original hostname and profile.
 
 Hold an arrow key or WASD to move. Release to stop. On a touch screen, drag and hold or use the direction pad. Collect the gold sparks and use nova stars to disable drones. Space pauses and F2 ends the run.
 
@@ -29,7 +27,7 @@ Hold an arrow key or WASD to move. Release to stop. On a touch screen, drag and 
 
 The [simulation](shared/pacman/model.ts) runs at 60 Hz. The pilot starts at eight tiles per second and can reverse mid-tile. Turns have a 150 ms input buffer and a correction window of 0.42 tiles on either side of a junction. Drones alternate patrol and pursuit. They aim at the pilot, intercept ahead, flank relative to the lead drone or retreat at close range. Nova stars interrupt the patrol clock for six seconds in the first sector.
 
-The [game shell](shared/pacman/arcade.ts) owns input, menus, Study Tools, scoring displays and replay. Renderers only draw state. All three games pin the same Web Games commit and use their repository names as game and study IDs. The raw log, manifest, ZIP and OBS movie share the same session stem, such as `web_sub-S012_pacman-canvas_20261215-143020_1c71240a93`. You can open a matching manifest and event log from any of these three editions. Update all three dependency pins and lockfiles together when changing the shared rules.
+The [game shell](shared/pacman/arcade.ts) owns input, menus, Study Tools, scoring displays and replay. Renderers only draw state. All three games use their directory names as game and study IDs. The raw log, manifest, ZIP and OBS movie share the same session stem, such as `web_sub-S012_pacman-canvas_20261215-143020_1c71240a93`. You can open a matching manifest and event log from any of these three editions.
 
 ## Record and review
 
@@ -41,6 +39,6 @@ The [game shell](shared/pacman/arcade.ts) owns input, menus, Study Tools, scorin
 
 ## Develop the shared code
 
-In this repository, run `npm ci`, `npm test` and `npm run build` with Node.js 24. Use `npm run dev` to open the [index and templates](http://127.0.0.1:8000/). Start each game separately using its own repository. Use the [starters](templates/README.md) for local prototypes. For a new game, give the renderer its own repository and keep changes to shared mechanics here.
+Run `npm test` and `npm run build` at the root. Serve the complete `dist/` directory with `npm run preview` to check the index, games and templates together. To add a game, use the [starters](templates/README.md) and register the new folder in [the index](index.html).
 
 [Integration notes](docs/README.md) · [Shared simulation](shared/pacman/model.ts) · [PsyWeb adapter](shared/recording.ts) · [Third-party notices](public/THIRD_PARTY_NOTICES.txt)
