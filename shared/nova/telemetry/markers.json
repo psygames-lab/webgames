@@ -1,0 +1,50 @@
+[
+  {
+    "id": "nova_pickup",
+    "code": 20,
+    "match": {
+      "event_type": "gameplay",
+      "event_tag": "nova_pickup"
+    }
+  },
+  {
+    "id": "drone_disabled",
+    "code": 21,
+    "match": {
+      "event_type": "gameplay",
+      "event_tag": "drone_disabled"
+    }
+  },
+  {
+    "id": "life_lost",
+    "code": 22,
+    "match": {
+      "event_type": "gameplay",
+      "event_tag": "life_lost"
+    }
+  },
+  {
+    "id": "level_clear",
+    "code": 40,
+    "match": {
+      "event_type": "gameplay",
+      "event_tag": "level_clear"
+    }
+  },
+  {
+    "id": "game_over",
+    "code": 41,
+    "match": {
+      "event_type": "gameplay",
+      "event_tag": "game_over"
+    }
+  },
+  {
+    "id": "game_won",
+    "code": 42,
+    "match": {
+      "event_type": "gameplay",
+      "event_tag": "game_won"
+    }
+  }
+]

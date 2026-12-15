@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Signal Relay · Three.js</title>
+</head>
+<body>
+  <main>
+    <small>PsyGames Lab · Three.js</small>
+    <h1>Signal Relay</h1>
+    <div id="field"></div>
+    <p id="status" role="status"></p>
+    <div id="menu">
+      <button id="play">Play</button>
+      <button id="study">Study Tools</button>
+      <button id="review">Replay last run</button>
+    </div>
+    <div id="controls" hidden>
+      <button id="left">← Left</button><button id="right">Right →</button>
+      <button id="pause">Pause</button><button id="end">End run</button>
+    </div>
+    <div id="playback" hidden><div id="timeline"></div><button id="back">Back to menu</button></div>
+    <footer>← → Move · Space Pause · F2 End run</footer>
+  </main>
+  <dialog id="settings"><h2>Study Tools</h2><div id="panel"></div></dialog>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
