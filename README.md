@@ -1,5 +1,12 @@
 # Web Games
 
+> [!IMPORTANT]
+> Development has moved to independent game repositories. Open the relevant repository for current source, setup instructions and issues.
+>
+> [Pacman · Canvas](https://github.com/psygames-lab/pacman-canvas) · [Pacman · Phaser](https://github.com/psygames-lab/pacman-phaser) · [Pacman · Three.js](https://github.com/psygames-lab/pacman-three)
+
+## Archived collection
+
 **Game First, Research Ready.** Each game lives in `games/<game_id>/`. The three Pacman editions share a simulation, menus and [PsyWeb](https://github.com/psygames-lab/psyweb) integration. Each has its own renderer and recording ID.
 
 ## Play a game
